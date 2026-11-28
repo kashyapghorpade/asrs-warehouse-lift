@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AS/RS Warehouse Lift Simulator</title><link rel="stylesheet" href="/styles.css"></head>
+<body><header><div><small>AS/RS SIMULATION</small><h1>Warehouse Lift Control</h1></div><div>
+    <span id="apiStatus">Connecting…</span>
+
+    <select id="algorithm">
+        <option value="C-LOOK">C-LOOK</option>
+        <option value="LOOK">LOOK</option>
+        <option value="SCAN">SCAN</option>
+    </select>
+
+    <button onclick="processOrders()">Run lift simulation</button>
+</div></header>
+<main>
+<section class="metrics">
+<div><small>Total orders</small><b id="totalOrders">—</b></div><div><small>Fulfilled</small><b id="fulfilledOrders">—</b></div><div><small>Pending</small><b id="pendingOrders">—</b></div><div><small>Trips</small><b id="trips">—</b></div><div><small>Total movement</small><b id="movement">—</b></div><div><small>Weight utilization</small><b id="utilization">—</b></div>
+</section>
+<div class="columns"><section class="panel"><h2>20-tier warehouse</h2><p id="liftPosition">Lift at Floor 0</p><div class="warehouse"><div id="tiers"></div><div id="liftCar">LIFT</div></div><p>Movement: <b id="route">No trip yet</b></p><small id="routeSummary">Floor 0 is the packing station.</small></section>
+<section class="panel"><h2>Create an order</h2><form id="orderForm"><label>Customer<select id="customerId"><option value="1">Aarav Sharma</option><option value="2">Meera Patel</option><option value="3">Kabir Singh</option></select></label><label>Product<select id="productId"></select></label><label>Quantity<input id="quantity" type="number" min="1" value="1"></label><button type="submit">Create order</button></form><h2>Orders</h2><div class="scroll"><table><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Picked/requested</th></tr></thead><tbody id="ordersBody"></tbody></table></div></section></div>
+<section class="panel"><h2>Inventory</h2><div class="scroll"><table><thead><tr><th>Product</th><th>SKU</th><th>Floor</th><th>Bin</th><th>Unit weight</th><th>Available</th></tr></thead><tbody id="inventoryBody"></tbody></table></div></section>
+<section class="panel"><h2>Lift trip history</h2><div class="scroll"><table><thead><tr><th>Trip</th><th>Algorithm</th><th>Route</th><th>Distance</th><th>Units</th><th>Weight</th></tr></thead><tbody id="tripsBody"></tbody></table></div></section>
+</main><footer>Academic software simulation only. No physical lift or hardware is controlled.</footer><div id="toast"></div><script src="/app.js"></script></body></html>
