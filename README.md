@@ -110,22 +110,4 @@ See `docs/architecture.md` for Mermaid diagrams.
 - Orders-per-hour is not reported because no controlled simulation clock is implemented.
 - SCAN's physical-end behaviour and C-LOOK's circular wrap are most meaningfully distinguished with an intermediate starting position. The actual warehouse process always returns to Floor 0 after each trip.
 
-## CDAC interview project summary
-"This project simulates an Automated Storage and Retrieval System for a warehouse with 20 storage tiers and a Floor 0 packing station. Customer orders are converted into picking requests and grouped into trips subject to weight and unit capacity. The backend applies C-LOOK scheduling to order unique storage tiers, simulates the lift collecting products and physically returning to Floor 0, and records inventory and order changes transactionally in MySQL. Spring Boot exposes REST APIs, while an HTML/CSS/JavaScript dashboard visualizes the warehouse, movement and performance. I also implemented LOOK and SCAN to compare scheduling behaviour and documented why a physical lift cannot treat the circular jump as zero-cost movement."
-
-## Upload to GitHub
-1. Sign in to GitHub and select **New repository**.
-2. Name it `asrs-warehouse-lift-simulation`.
-3. Choose Public or Private. Do not initialize another README.
-4. Extract this ZIP.
-5. Open a terminal inside the extracted `asrs-warehouse-lift` directory.
-6. Run:
-```bash
-git init
-git add .
-git commit -m "Initial ASRS warehouse lift simulation"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/asrs-warehouse-lift-simulation.git
-git push -u origin main
-```
-Replace `YOUR-USERNAME` with your GitHub username. Authenticate when prompted. Alternatively use GitHub **Add file → Upload files**, though Git is better for version history.
+rname. Authenticate when prompted. Alternatively use GitHub **Add file → Upload files**, though Git is better for version history.
